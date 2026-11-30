@@ -203,7 +203,7 @@ and guarantees a half-finished walk is never lost:
 
 ## Model
 Run the orchestrator on the session model (gate enforcement + human dialogue = judgment over volume).
-`flow-census` ships `opus` (the seed's completeness pays off most; runs once). `nav-cartographer`
+`flow-census` ships `inherit` — the session's model (the seed's completeness pays off most; runs once). `nav-cartographer`
 ships `sonnet` — it infers intent from a noisy live a11y tree across many browser calls and iterates,
 so the coding/perception sweet spot fits; never drop it to haiku (it misreads purpose and R/W).
 `nav-synthesizer` ships `sonnet` — straight doc generation from the manifest, isolated in its own

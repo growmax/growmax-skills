@@ -40,8 +40,9 @@ status_line="$(grep -m1 -E '^\*\*Status:' docs/product/open-questions.md 2>/dev/
 # command always sits on its own line so it's copy-paste obvious. Prints in every session of a
 # notebook-carrying repo (sessions otherwise pattern-match to loaded context and bypass the agent).
 echo "📓 PRODUCT NOTEBOOK — docs/product/"
-echo "   ROUTE by question type (do not answer these yourself from code-skimming):"
-echo "   • 'How does X work / what is correct behavior / write a spec' → \`product-manager\` agent (cited from the notebook; code only to verify)."
+[ -f docs/product/vision.md ] && echo "   Product direction (who it is for, goals, trade-off order): docs/product/vision.md — binding like a ruling."
+echo "   ROUTE by question type — the notebook holds intent and rulings; the code is the truth for what runs today:"
+echo "   • 'How does X work / what is correct behavior / write a spec' → \`product-manager\` agent (cited from the notebook; it checks current behavior in code and flags a note that disagrees)."
 echo "   • 'Should we X or Y / what's the best practice / how should this flow work' (DECISION questions) → \`product-advisor\` agent in consult mode (= /consult): cited current behavior + industry standard + ONE recommendation; recorded rulings land in docs/product/decisions.md and BIND future advice."
 
 if [ -n "$stale_msg" ] || [ "${pending_fold:-0}" -gt 0 ]; then

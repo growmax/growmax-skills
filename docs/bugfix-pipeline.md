@@ -13,7 +13,7 @@ else is agents and mechanical checks.
 | `/growmax-skills:fix-bug BUG-<id>` | Verify-still-red → root-cause fix → mutation check → blind grading → your ship gate → promotion. | Fresh session against an existing frozen repro. |
 | `/growmax-skills:validate-fix BUG-<id>` | The grader standalone, default-FAIL. | Grading a fix you didn't watch; a CI check; a second opinion. |
 
-Agents underneath: `bug-diagnostician` (opus, read-only) · `bug-reproducer` (sonnet) ·
+Agents underneath: `bug-diagnostician` (session model, read-only) · `bug-reproducer` (sonnet) ·
 `bug-fixer` (sonnet) · `fix-validator` (sonnet, read-only, receives the bug id only).
 
 ## One session or two?
