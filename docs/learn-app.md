@@ -102,7 +102,7 @@ tokens spent so far.
 - **Only Commit commits**, behind a redaction gate (findings → no commit, reported instead).
 - **No credentials in prompts** (the journal is durable): walks run anonymous or with creds the
   repo itself documents in plaintext.
-- **Model tiering:** opus census · sonnet scribes/walk/drift/audit · haiku for preflight, manifest
+- **Model tiering:** census on the session's model (`inherit`) · sonnet scribes/walk/drift/audit · haiku for preflight, manifest
   write, format scan, verify, commit.
 
 **The walk is continuous.** Each batch runs as a disposable subagent, so the orchestrator's context

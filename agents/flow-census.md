@@ -7,7 +7,7 @@ description: >-
   write flow. Writes no spec. Phase 0 of /e2e-map (the whole-app entry to autonomous batch E2E). For
   deep single-flow discovery use flow-finder (web) or api-flow-finder (api) instead.
 tools: Read, Glob, Grep, Bash
-model: opus
+model: inherit
 ---
 
 # flow-census

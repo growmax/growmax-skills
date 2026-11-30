@@ -98,7 +98,7 @@ read-only (autonomous) vs write (gated), how many already covered vs new. Then p
 - `/e2e-batch <target>` — generate the approved map autonomously (read-only unattended, writes gated).
 
 ## Model
-Run the orchestrator on the session model. `flow-census` ships `opus` — the map gates the *entire*
+Run the orchestrator on the session model. `flow-census` ships `inherit` (the session's model) — the map gates the *entire*
 batch, so quality here pays off most; it runs once. Drop to `sonnet` only for a small app.
 The approval-gap review is split by cost: `approval-gap-structural` runs on `haiku` (present-vs-map
 cross-referencing is cheap), `approval-gap-category` on `sonnet` (absence detection must not be

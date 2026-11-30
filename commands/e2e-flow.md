@@ -133,7 +133,7 @@ Don't commit for the user without their okay.
   locators. The committed spec is Playwright regardless.
 
 ## Model selection (which model per phase)
-Each subagent runs on the model in its `model:` frontmatter (`flow-planner` ships `opus`, the rest
+Each subagent runs on the model in its `model:` frontmatter (`flow-planner` ships `inherit`, the session's model; the rest
 `sonnet`); the orchestrator runs on the session model. Pick by the *kind of thinking* the phase needs, not by
 habit: **discovery/planning are reasoning-heavy and run once; writing/healing are code-heavy and
 may iterate many times** (cost scales with tool calls, so the model choice bites hardest there).
@@ -144,16 +144,16 @@ To change a default, edit that agent's `model:` field.
 | Orchestrator (this session) | **Sonnet** (Opus for max gate rigor) | Threads outputs, enforces gates, talks to the user — judgment over volume. | Sonnet — gate enforcement needs real reasoning. |
 | 1 · `flow-finder` (web) | **Sonnet** | Infers business intent from a noisy a11y tree across many MCP calls. | Haiku only for a trivial, already-known flow — it misreads intent. |
 | 1 · `api-flow-finder` | **Sonnet** (Opus for deep resolver/guard graphs) | Code comprehension over schema, resolvers, guards, data model. | Haiku for tiny, obvious flows only. |
-| 2 · `flow-planner` | **Opus** | Hardest step — detects surface/runner/auth/teardown/**DB-safety** and maps steps→assertions incl. **tenant-isolation**. The plan gates everything downstream, so quality here pays off most. | Sonnet if cost-bound (still solid); never Haiku. |
+| 2 · `flow-planner` | **The session's model** (`inherit` — run the session on your strongest model) | Hardest step — detects surface/runner/auth/teardown/**DB-safety** and maps steps→assertions incl. **tenant-isolation**. The plan gates everything downstream, so quality here pays off most. | Sonnet if cost-bound (still solid); never Haiku. |
 | 3 · `test-writer` | **Sonnet** | Best coding model; the confirmed plan removes ambiguity, so this is execution, not design. | Sonnet — weaker = flaky locators / bad teardown. |
 | 4 · `validator` | **Sonnet** | TEST-bug vs APP-bug classification is subtle and safety-critical (misclassify → a real app bug gets papered over); the heal loop iterates, so cost matters. | **Never Haiku** — misclassification defeats the whole workflow. |
 | 5 · `reviewer` | **Sonnet** (Opus for a deep audit) | Flakiness / coverage-gap judgment over a small diff. | Haiku for a light lint-style pass only. |
 
 Rules of thumb:
-- **Reasoning that gates downstream work → Opus.** `flow-planner` is the one phase clearly worth the upgrade; a bad plan wastes every phase after it.
+- **Reasoning that gates downstream work → the strongest model, i.e. the session's (`inherit`).** `flow-planner` is the one phase clearly worth it; a bad plan wastes every phase after it.
 - **Code gen & iterative healing → Sonnet** — the coding sweet spot, and cheap enough to survive a heal loop.
 - **Haiku only where a mistake is cheap and the input is unambiguous** — never for planning or the validator's bug-classification.
-- Override at dispatch by editing the agent's `model:` frontmatter (e.g. bump `flow-planner` to `opus` for a large/complex repo, drop a finder to `haiku` for a throwaway flow).
+- Override at dispatch by editing the agent's `model:` frontmatter (e.g. pin `flow-planner` to a fixed tier such as `opus`, or drop a finder to `haiku` for a throwaway flow).
 
 ## Notes
 - React and Next.js share the web path; the planner adapts to whichever the repo is.

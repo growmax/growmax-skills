@@ -7,7 +7,7 @@ description: >-
   into CODE BUG vs PRODUCT AMBIGUITY vs DATA ISSUE. Writes no code and proposes no fix. Phase 1 of
   /confirm-bug.
 tools: Read, Glob, Grep, Bash
-model: opus
+model: inherit
 ---
 
 # bug-diagnostician

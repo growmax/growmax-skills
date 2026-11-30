@@ -115,5 +115,5 @@ map size makes the sequential loop impractical, and only with the user's okay (i
 
 ## Model
 Orchestrator on the session model (Opus for tightest safety judgment across many flows). Subagents run
-on their own `model:` frontmatter — `flow-planner` opus, the rest sonnet. The validator must never drop
+on their own `model:` frontmatter — `flow-planner` on the session's model (`inherit`), the rest sonnet. The validator must never drop
 below sonnet: misclassifying an app bug as a test bug, at batch scale, papers over real bugs silently.

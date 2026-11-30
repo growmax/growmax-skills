@@ -6,7 +6,7 @@ description: >-
   scoping, injection, secrets, mass assignment). Dimension 3 of /feature-review — the
   high-stakes one.
 tools: Read, Grep, Glob, Bash
-model: opus
+model: inherit
 ---
 
 # scale-security-reviewer
